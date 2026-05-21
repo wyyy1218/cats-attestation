@@ -1,0 +1,95 @@
+{
+  "result_version": "2.0",
+  "attester_id": "local-node-001",
+  "timestamp": "2026-04-24T05:33:33.108400+00:00",
+  "decision": "deny",
+  "level": "Untrusted",
+  "trust_score": 75,
+  "risk_score": 50,
+  "summary": "CATS bundle verification result.",
+  "claims": {
+    "quote_valid": true,
+    "nonce_valid": true,
+    "event_log_valid": false,
+    "manifest_valid": true,
+    "provenance_valid": true,
+    "runtime_integrity_valid": true,
+    "pcr_matches_event_log": false,
+    "freshness_valid": true,
+    "seq_continuous": false,
+    "hash_chain_valid": false
+  },
+  "violations": [
+    {
+      "rule_id": "R3",
+      "severity": "high",
+      "reason": "Event log sequence must be continuous",
+      "evidence": "seq_continuous == true"
+    },
+    {
+      "rule_id": "R4",
+      "severity": "high",
+      "reason": "Event hash chain must be valid",
+      "evidence": "hash_chain_valid == true"
+    }
+  ],
+  "recommended_actions": [
+    "inspect_event_log"
+  ],
+  "debug": {
+    "bundle_path": "/home/wyyy/cats-attestation/evidence/evidence_bundle.json",
+    "policy_path": "/home/wyyy/cats-attestation/policy/policy.yaml",
+    "quote": {
+      "cmd": "tpm2_checkquote -u /home/wyyy/cats-attestation/keys/ak.pem -m /home/wyyy/cats-attestation/evidence/quote.out -s /home/wyyy/cats-attestation/evidence/sig.out -f /home/wyyy/cats-attestation/evidence/pcrs.sha256 -g sha256 -q 61003b4966a165cdf83b977b4ed606f05ee33e3b7b0ba2a9d8b2f7dfee041daa",
+      "returncode": 0,
+      "stdout": "pcrs:\n  sha256:\n    16: 0x240BAC5945193A749E680C98D3EB57B481CAD2886B5FF9BC4180341DA0EDEE50\nsig: 02eb8fffe01aced06b5079f5c88ed40ce3ced75818af9ec3886c05309f8c4fedc969f29542368ec87791871f6262b2d2d57b4aa04f750a4ed6911148a4592f6971990e9e2672121a04fec822fa71cf8e182a2f73920256856c140abf3874bab0f125042131948ed19ab0741cb48a494d481b5ebc7c6fa550d5e8ca0758c8e56b858d00d9203c43e732876bf8c81ebceb1bb98272f1cfab63293acfa8e7018c510eef3a751497a56c1f23156682df49c62114726290973f45861588c174fa1a2f98ed5438711eb895b938f729caae788d22bfdb5bf75e5177d4b990f1f740936b97f09b5793f97caac1c7c6191531bb80b34d087aaaffc2fd781e49154a6c6394",
+      "stderr": ""
+    },
+    "event_log": {
+      "event_count": 5,
+      "recomputed_root": "044041cb728f0ffdb5d128899cf7b26181e6cd76b4fa864c64ea656742531d2c",
+      "expected_root": "79666750c8c39dd0337cbca6e1e82a3885be4301f56478e3efb829fea2b92ce7",
+      "problems": [
+        {
+          "kind": "seq_not_continuous",
+          "expected_seq": 4,
+          "actual_seq": 5
+        },
+        {
+          "kind": "prev_digest_mismatch",
+          "seq": 5,
+          "expected_prev": "03a94c4de340e95414f012b92d355eb31df1012bce96ca080e8b77eec5e6e073",
+          "actual_prev": "492c0b8bbe6267a23ea905876a8fee70929bbbbac18a0f596eba9292b8038b2f"
+        },
+        {
+          "kind": "seq_not_continuous",
+          "expected_seq": 5,
+          "actual_seq": 4
+        },
+        {
+          "kind": "prev_digest_mismatch",
+          "seq": 4,
+          "expected_prev": "4cad9d5c7da3a7643cec9ca1d9f06448f87aa73203d17e3387277666c7a4a013",
+          "actual_prev": "03a94c4de340e95414f012b92d355eb31df1012bce96ca080e8b77eec5e6e073"
+        },
+        {
+          "kind": "event_log_root_mismatch",
+          "expected_root": "79666750c8c39dd0337cbca6e1e82a3885be4301f56478e3efb829fea2b92ce7",
+          "recomputed_root": "044041cb728f0ffdb5d128899cf7b26181e6cd76b4fa864c64ea656742531d2c"
+        }
+      ]
+    },
+    "manifest": {
+      "problems": [],
+      "role_coverage": [
+        "application",
+        "configuration",
+        "dependency"
+      ]
+    },
+    "provenance": {
+      "problems": [],
+      "actual_digest": "3ede94c1aabed7a6d8bbb7b770e06b6c6e1df37d56d4c77bb9e9772620513e68"
+    }
+  }
+}

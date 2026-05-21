@@ -1,0 +1,4 @@
+mode: production
+allowed_user: student
+security_level: high
+debug: false

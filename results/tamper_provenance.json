@@ -1,0 +1,77 @@
+{
+  "result_version": "2.0",
+  "attester_id": "local-node-001",
+  "timestamp": "2026-04-24T05:33:35.303477+00:00",
+  "decision": "allow_with_warning",
+  "level": "Warning",
+  "trust_score": 80,
+  "risk_score": 25,
+  "summary": "CATS bundle verification result.",
+  "claims": {
+    "quote_valid": true,
+    "nonce_valid": true,
+    "event_log_valid": true,
+    "manifest_valid": true,
+    "provenance_valid": false,
+    "runtime_integrity_valid": true,
+    "pcr_matches_event_log": true,
+    "freshness_valid": true,
+    "seq_continuous": true,
+    "hash_chain_valid": true
+  },
+  "violations": [
+    {
+      "rule_id": "R5",
+      "severity": "high",
+      "reason": "Provenance must match manifest",
+      "evidence": "provenance_valid == true"
+    }
+  ],
+  "recommended_actions": [
+    "rebuild_from_trusted_source"
+  ],
+  "debug": {
+    "bundle_path": "/home/wyyy/cats-attestation/evidence/evidence_bundle.json",
+    "policy_path": "/home/wyyy/cats-attestation/policy/policy.yaml",
+    "quote": {
+      "cmd": "tpm2_checkquote -u /home/wyyy/cats-attestation/keys/ak.pem -m /home/wyyy/cats-attestation/evidence/quote.out -s /home/wyyy/cats-attestation/evidence/sig.out -f /home/wyyy/cats-attestation/evidence/pcrs.sha256 -g sha256 -q 58c98efb5292504c066724f4fda379cbba322544d533aa157d9b8eb9ebe63728",
+      "returncode": 0,
+      "stdout": "pcrs:\n  sha256:\n    16: 0xA3E8B7AE29B24DA2D7FC85E92A837202B4157E1BC9ADE49B96C7C90EEAE3C13B\nsig: 99a5b1da0ae2872176040f324a03af0551fc4e9708bdd942d8e5d329432634fffb3dd2b4a7f7462da397364eea2afffb2c5df81fefc4d9d5ee3952193532591c082905476fd6a46cb0b0cc31292ce3dd1e29a8115821fadd09c9b134da86ef1c1ff648635c9dd9d5f04e246f388592c76941c5955196429866fcadeeae476b6c1555e3dbabcd0e3bf878a549eebf62cfb516d57971421645d50e6fdb327f9a708ec5634dae617f6cd6411461ec71181a29c66d35a1e2109f5b697d5078b3ad1754bc33b2a68a63fabc3e0236a798ebe92e13500b33a92b0fc96e07868f2a2b4448f7bf75b22f23f5e82bbe842d4184e02147a982366d1860a6ef81db5bc9256a",
+      "stderr": ""
+    },
+    "event_log": {
+      "event_count": 5,
+      "recomputed_root": "c4dc083cb92125f38dc231117a7067030f632ee8b2f7f484783d52334065828f",
+      "expected_root": "c4dc083cb92125f38dc231117a7067030f632ee8b2f7f484783d52334065828f",
+      "problems": []
+    },
+    "manifest": {
+      "problems": [],
+      "role_coverage": [
+        "application",
+        "configuration",
+        "dependency"
+      ]
+    },
+    "provenance": {
+      "problems": [
+        {
+          "kind": "builder_id_mismatch",
+          "expected": "local-builder",
+          "actual": "evil-builder"
+        },
+        {
+          "kind": "bundle_provenance_digest_mismatch",
+          "expected": "58f5096f47d154b6da37195b1a31736d2a04d0754f5c0a8753e2ed0b0237af35",
+          "actual": "e190b10d479a621b44021aa9ad8fe6b88d38ce36641d7e72fed292d5d8b8b554"
+        },
+        {
+          "kind": "manifest_trusted_provenance_digest_mismatch",
+          "expected": "58f5096f47d154b6da37195b1a31736d2a04d0754f5c0a8753e2ed0b0237af35",
+          "actual": "e190b10d479a621b44021aa9ad8fe6b88d38ce36641d7e72fed292d5d8b8b554"
+        }
+      ],
+      "actual_digest": "e190b10d479a621b44021aa9ad8fe6b88d38ce36641d7e72fed292d5d8b8b554"
+    }
+  }
+}

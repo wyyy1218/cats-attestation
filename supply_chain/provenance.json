@@ -1,0 +1,40 @@
+{
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "builder": {
+    "id": "local-builder"
+  },
+  "buildType": "local-python-py_compile",
+  "invocation": {
+    "command": "/usr/bin/python3 -m py_compile /home/wyyy/cats-attestation/workload/demo_app.py",
+    "parameters": {
+      "python_executable": "/usr/bin/python3",
+      "python_version": "3.10.12"
+    }
+  },
+  "materials": [
+    {
+      "uri": "workload/demo_app.py",
+      "digest": {
+        "sha256": "ebce174206aacd2b5d03c53001558172c082998cbc7465da5f86dc9c8b263c8a"
+      }
+    },
+    {
+      "uri": "workload/requirements.txt",
+      "digest": {
+        "sha256": "1a6524e8a78bad4246746d60c0c11caab6abc6c458afbe6a78f4166290b1d619"
+      }
+    }
+  ],
+  "subject": [
+    {
+      "name": "workload/__pycache__/demo_app.cpython-310.pyc",
+      "digest": {
+        "sha256": "4b5d06041f52fd5c545f99bdef5ff9a94e7c859546efdbeb83986f4ef7853dc3"
+      }
+    }
+  ],
+  "metadata": {
+    "buildStartedOn": "2026-04-24T05:33:36.522048+00:00",
+    "buildFinishedOn": "2026-04-24T05:33:36.589396+00:00"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": "2.0",
+  "created_at": "2026-04-24T05:33:36.649997+00:00",
+  "trusted_files": [
+    {
+      "path": "workload/demo_app.py",
+      "role": "application",
+      "sha256": "ebce174206aacd2b5d03c53001558172c082998cbc7465da5f86dc9c8b263c8a"
+    },
+    {
+      "path": "workload/config.yaml",
+      "role": "configuration",
+      "sha256": "b8c30f3fece49bda06e120b1d4cc58b0852afdb2fbfec38e85f099ae40c60bb2"
+    },
+    {
+      "path": "workload/requirements.txt",
+      "role": "dependency",
+      "sha256": "1a6524e8a78bad4246746d60c0c11caab6abc6c458afbe6a78f4166290b1d619"
+    }
+  ],
+  "trusted_provenance_digest": "563af622b087c6c755dd94c22e61070ee0ca48a50f616a57f16cdab11c6b75d3",
+  "policy_version": "2.0",
+  "pcr_selection": "sha256:16"
+}

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env
+figures/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 本地 TPM / 运行时产物（勿提交）
+swtpm-state/
+keys/
+.tpm_env
+evidence/
+runtime/event_log.jsonl
+results/summary.md
+*.bak

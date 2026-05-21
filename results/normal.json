@@ -1,0 +1,52 @@
+{
+  "result_version": "2.0",
+  "attester_id": "local-node-001",
+  "timestamp": "2026-04-24T05:33:37.628700+00:00",
+  "decision": "allow",
+  "level": "Trusted",
+  "trust_score": 100,
+  "risk_score": 0,
+  "summary": "CATS bundle verification result.",
+  "claims": {
+    "quote_valid": true,
+    "nonce_valid": true,
+    "event_log_valid": true,
+    "manifest_valid": true,
+    "provenance_valid": true,
+    "runtime_integrity_valid": true,
+    "pcr_matches_event_log": true,
+    "freshness_valid": true,
+    "seq_continuous": true,
+    "hash_chain_valid": true
+  },
+  "violations": [],
+  "recommended_actions": [],
+  "debug": {
+    "bundle_path": "/home/wyyy/cats-attestation/evidence/evidence_bundle.json",
+    "policy_path": "/home/wyyy/cats-attestation/policy/policy.yaml",
+    "quote": {
+      "cmd": "tpm2_checkquote -u /home/wyyy/cats-attestation/keys/ak.pem -m /home/wyyy/cats-attestation/evidence/quote.out -s /home/wyyy/cats-attestation/evidence/sig.out -f /home/wyyy/cats-attestation/evidence/pcrs.sha256 -g sha256 -q c21808cfdd44ad8bdd2f019a4a51a609d48b8de477c891d27cca3e3cdac508e8",
+      "returncode": 0,
+      "stdout": "pcrs:\n  sha256:\n    16: 0xBE8CE535EF4DC49D100122B277A42FB6DB672148DEEF0A8FCE3C9CFBB99E12B6\nsig: 9c05c85f89e69d380ee9e4f3b82650a6ca76668ac598723cadd00b6c70fbdefd7341d6459ef36ab7ecc0c427204c83d60d2ca017f9ab4860a6ea101e5c102a763dd33c50de35c970614eea4e5d0e2c78001369c840252a24300b0314cbea76721959e2dd9c4a43c776e4f2df9407fdc7238c39c66c88a379063ed1acc3777eab02c027009eed879a0c88ee47922cf1add6944465a841efaa2e8440a7f92d710f60663199cd93ff76f2e4eb9c7f365cac352c8aec0692e6ece868228357959cdbb5cb25eafa2c066de55c8c6432408e79626c8067960445971c4d066a9d699c228dc66a50d05eb165ddbac91b12d07dbaa02c23f50ed7de85020060834c62dca6",
+      "stderr": ""
+    },
+    "event_log": {
+      "event_count": 5,
+      "recomputed_root": "8f69c9eaed0679470493692cb6418a07214b33c869d8f2a80407ec5946d3567d",
+      "expected_root": "8f69c9eaed0679470493692cb6418a07214b33c869d8f2a80407ec5946d3567d",
+      "problems": []
+    },
+    "manifest": {
+      "problems": [],
+      "role_coverage": [
+        "application",
+        "configuration",
+        "dependency"
+      ]
+    },
+    "provenance": {
+      "problems": [],
+      "actual_digest": "563af622b087c6c755dd94c22e61070ee0ca48a50f616a57f16cdab11c6b75d3"
+    }
+  }
+}

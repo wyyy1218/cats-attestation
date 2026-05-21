@@ -1,0 +1,68 @@
+policy_version: "2.0"
+
+required:
+  quote_valid: true
+  nonce_valid: true
+  pcr_matches_event_log: true
+
+weights:
+  tpm_quote: 30
+  event_log_integrity: 25
+  provenance: 20
+  runtime_integrity: 15
+  freshness: 10
+
+thresholds:
+  trusted: 90
+  warning: 70
+  untrusted: 0
+
+severity_weights:
+  critical: 40
+  high: 25
+  medium: 15
+  low: 5
+
+rules:
+  - id: R1
+    name: "Quote must be valid"
+    target: "tpm_quote"
+    condition: "quote_valid == true"
+    severity: "critical"
+    action: "recreate_quote"
+
+  - id: R2
+    name: "Nonce must be fresh"
+    target: "nonce"
+    condition: "nonce_valid == true"
+    severity: "critical"
+    action: "regenerate_nonce"
+
+  - id: R3
+    name: "Event log sequence must be continuous"
+    target: "runtime/event_log.jsonl"
+    condition: "seq_continuous == true"
+    severity: "high"
+    action: "inspect_event_log"
+
+  - id: R4
+    name: "Event hash chain must be valid"
+    target: "runtime/event_log.jsonl"
+    condition: "hash_chain_valid == true"
+    severity: "high"
+    action: "inspect_event_log"
+
+  - id: R5
+    name: "Provenance must match manifest"
+    target: "supply_chain/provenance.json"
+    condition: "provenance_valid == true"
+    severity: "high"
+    action: "rebuild_from_trusted_source"
+
+  - id: R6
+    name: "Runtime files must match manifest baseline"
+    target: "baseline/manifest.json"
+    condition: "runtime_integrity_valid == true"
+    severity: "medium"
+    action: "rebuild_baseline"
+

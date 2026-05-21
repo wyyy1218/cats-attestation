@@ -1,0 +1,68 @@
+{
+  "result_version": "2.0",
+  "attester_id": "local-node-001",
+  "timestamp": "2026-04-24T05:33:28.112550+00:00",
+  "decision": "allow_with_warning",
+  "level": "Warning",
+  "trust_score": 85,
+  "risk_score": 15,
+  "summary": "CATS bundle verification result.",
+  "claims": {
+    "quote_valid": true,
+    "nonce_valid": true,
+    "event_log_valid": true,
+    "manifest_valid": false,
+    "provenance_valid": true,
+    "runtime_integrity_valid": false,
+    "pcr_matches_event_log": true,
+    "freshness_valid": true,
+    "seq_continuous": true,
+    "hash_chain_valid": true
+  },
+  "violations": [
+    {
+      "rule_id": "R6",
+      "severity": "medium",
+      "reason": "Runtime files must match manifest baseline",
+      "evidence": "runtime_integrity_valid == true"
+    }
+  ],
+  "recommended_actions": [
+    "rebuild_baseline"
+  ],
+  "debug": {
+    "bundle_path": "/home/wyyy/cats-attestation/evidence/evidence_bundle.json",
+    "policy_path": "/home/wyyy/cats-attestation/policy/policy.yaml",
+    "quote": {
+      "cmd": "tpm2_checkquote -u /home/wyyy/cats-attestation/keys/ak.pem -m /home/wyyy/cats-attestation/evidence/quote.out -s /home/wyyy/cats-attestation/evidence/sig.out -f /home/wyyy/cats-attestation/evidence/pcrs.sha256 -g sha256 -q 85c4f4c1a8c72d71e4c7cb25cfb5f90f20b0b7c1e1310ae3c27089284b743de5",
+      "returncode": 0,
+      "stdout": "pcrs:\n  sha256:\n    16: 0xB6E70B220B95854EE8A982773CFC39280283D2BA0E2938C5A5D07867E268D577\nsig: 49865e42a175aef431b7792881752921650820aaace4b7e558bdb5720b92488ce91eae5e08beec229b0718c8e6f681b8a3940b973c0a133c1637efc0f08c373404607447a52763d9df6fa002c35fd6c79e1b83f704fdb155db90c3f02bc32628cea3707fc9e84f9f4a91e432471a89d3962604616133da9f84f20def6d8d95b5d56afc0d86cb118be387d5d1f805e4df6bb036e16bd7ee9b4643b8420092c30d2c2be5f67e73957a453677793e11b981b62295239807819505786803d1e6e252118002cfea37c23e3f70d9d63d83d038f8c655d36cc669e70ef0f3da713d238db83f1b98a4eeca4fc1877b6b1d61657fc3173adb622244cafd52a582e422337e",
+      "stderr": ""
+    },
+    "event_log": {
+      "event_count": 5,
+      "recomputed_root": "30b438fa70cf98e2bbf2e2e96bf99b51e19ec942c41f3b0f359ab57697771d6e",
+      "expected_root": "30b438fa70cf98e2bbf2e2e96bf99b51e19ec942c41f3b0f359ab57697771d6e",
+      "problems": []
+    },
+    "manifest": {
+      "problems": [
+        {
+          "kind": "trusted_file_hash_mismatch",
+          "path": "workload/config.yaml",
+          "expected": "b8c30f3fece49bda06e120b1d4cc58b0852afdb2fbfec38e85f099ae40c60bb2",
+          "actual": "32fd5c4a572eb8fef7555699f765edea9646b690b479fb020ef53b69f3157e33"
+        }
+      ],
+      "role_coverage": [
+        "application",
+        "configuration",
+        "dependency"
+      ]
+    },
+    "provenance": {
+      "problems": [],
+      "actual_digest": "94c6bd00e4d09df4dec064e0ba1bfc70c2820bac9bf94b9ba3a331f85275424e"
+    }
+  }
+}
